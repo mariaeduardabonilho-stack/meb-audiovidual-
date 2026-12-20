@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meb Audiovisual | Eduarda Bonilho</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --paper: #faf9f6;
+    --black: #111111;
+    --gray: #6b6b6b;
+    --light-gray: #c9c7c2;
+    --sage: #9da391;
+    --sage-dark: #7d8373;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--black);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    background-image: radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Elementos decorativos */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .sparkle svg { display: block; }
+
+  /* Header */
+  header {
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-placeholder {
+    width: 54px;
+    height: 54px;
+    border: 1px solid var(--black);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -1px;
+    color: var(--black);
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .logo-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+  .brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  .brand-text span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    font-weight: 400;
+  }
+  .header-tag {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-align: right;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 90px 0 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+  .hero p.sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  .hero-underline {
+    width: 80px;
+    height: 2px;
+    background: var(--black);
+    margin: 0 auto 40px;
+  }
+  .hero-desc {
+    max-width: 620px;
+    margin: 0 auto 48px;
+    font-size: 1rem;
+    color: #333;
+    font-weight: 300;
+  }
+
+  /* Botões */
+  .btn-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 40px;
+    transition: all 0.25s ease;
+  }
+  .btn-primary {
+    background: var(--black);
+    color: var(--paper);
+    border: 1px solid var(--black);
+  }
+  .btn-primary:hover {
+    background: var(--sage-dark);
+    border-color: var(--sage-dark);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--black);
+    border: 1px solid var(--black);
+  }
+  .btn-outline:hover {
+    background: var(--black);
+    color: var(--paper);
+  }
+
+  /* Seções */
+  section {
+    padding: 80px 0;
+    position: relative;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 28px;
+    letter-spacing: -0.5px;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+
+  /* Sobre */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .photo-frame {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--paper);
+    border: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-placeholder {
+    text-align: center;
+    color: var(--gray);
+    padding: 20px;
+  }
+  .photo-placeholder span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .photo-placeholder small { font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; }
+  .about-text p {
+    margin-bottom: 18px;
+    font-size: 0.98rem;
+    color: #333;
+    font-weight: 300;
+  }
+  .about-text strong { font-weight: 600; }
+  .about-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--sage-dark);
+    margin-top: 24px;
+  }
+
+  /* Serviços */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .service-card {
+    background: var(--paper);
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 30px 26px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .service-card:hover {
+    border-color: var(--sage-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--sage-dark);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.15;
+  }
+  .service-card p {
+    font-size: 0.86rem;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* Portfólio */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+  }
+  .portfolio-item {
+    aspect-ratio: 16/10;
+    background: var(--paper);
+    border: 1px dashed var(--light-gray);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    transition: all 0.3s ease;
+  }
+  .portfolio-item:hover { border-color: var(--sage-dark); }
+  .portfolio-item .icon {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--sage-dark);
+    margin-bottom: 10px;
+  }
+  .portfolio-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .portfolio-item p {
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.5px;
+  }
+
+  /* Por que MEB */
+  .why-section {
+    background: var(--black);
+    color: var(--paper);
+    padding: 90px 0;
+  }
+  .why-section .section-label { color: var(--sage); }
+  .why-section .section-title em { color: var(--sage); }
+  .why-content {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .why-content p {
+    font-size: 1.05rem;
+    color: #d8d6d1;
+    font-weight: 300;
+    margin-bottom: 18px;
+  }
+  .why-content .highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--sage);
+    margin-top: 28px;
+  }
+  .meb-letters {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 36px 0;
+    flex-wrap: wrap;
+  }
+  .meb-letter {
+    text-align: center;
+  }
+  .meb-letter .letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--paper);
+    display: block;
+    line-height: 1;
+  }
+  .meb-letter .meaning {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-top: 8px;
+  }
+
+  /* Contato */
+  .contact-section { text-align: center; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .contact-card {
+    background: var(--paper);
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 34px 24px;
+    text-decoration: none;
+    color: var(--black);
+    transition: all 0.3s ease;
+  }
+  .contact-card:hover {
+    border-color: var(--sage-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  }
+  .contact-card .contact-icon {
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .contact-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .contact-card p {
+    font-size: 0.82rem;
+    color: var(--gray);
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: 40px 0;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  footer p {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+  footer .footer-credit {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--sage-dark);
+    margin-top: 12px;
+  }
+
+  /* Responsivo */
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .header-tag { display: none; }
+    section { padding: 60px 0; }
+    .hero { padding: 60px 0 50px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+    <div class="brand">
+      <div class="logo-placeholder">
+        <!-- SUBSTITUA AQUI O LINK DA SUA LOGO -->
+        <!-- <img src="COLE_AQUI_O_LINK_DA_LOGO" alt="Logo Meb"> -->
+        MEB
+      </div>
+      <div class="brand-text">
+        Meb Audiovisual
+        <span>Videomaker & Social Media</span>
+      </div>
+    </div>
+    <div class="header-tag">Audiovisual<br>Criativo</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="sparkle" style="top:20px; left:5%;">
+    <svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="#9da391"/></svg>
+  </div>
+  <div class="sparkle" style="top:60px; right:8%;">
+    <svg width="26" height="26" viewBox="0 0 40 40"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="#111111"/></svg>
+  </div>
+  <div class="sparkle" style="bottom:40px; right:12%;">
+    <svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 0 L23 17 L40 20 L23 23 L20 40 L17 23 L0 20 L17 17 Z" fill="#9da391"/></svg>
+  </div>
+
+  <div class="container">
+    <span class="hero-tag">Audiovisual · Estratégia · Conexão</span>
+    <h1>Sua marca precisa ser <em>vista.</em><br>Seu evento precisa ser <em>lembrado.</em></h1>
+    <p class="sub">Eu transformo momentos em imagens que ficam.</p>
+    <div class="hero-underline"></div>
+    <p class="hero-desc">
+      Produção de vídeos, coberturas e conteúdo estratégico para marcas, eventos e pessoas que querem se comunicar de verdade.
+    </p>
+    <div class="btn-group">
+      <a href="https://wa.me/5582999141483" target="_blank" class="btn btn-primary">Falar no WhatsApp</a>
+      <a href="#servicos" class="btn btn-outline">Ver serviços</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <span class="section-label">Quem está por trás</span>
+    <h2 class="section-title">Muito prazer, sou a <em>Duda.</em></h2>
+    <div class="about-grid">
+      <div class="photo-frame">
+        <!-- SUBSTITUA AQUI O LINK DA SUA FOTO -->
+        <!-- <img src="COLE_AQUI_O_LINK_DA_FOTO" alt="Eduarda Bonilho"> -->
+        <div class="photo-placeholder">
+          <span>Espaço reservado</span>
+          <small>Foto da Duda</small>
+        </div>
+      </div>
+      <div class="about-text">
+        <p>
+          Meu nome é <strong>Eduarda Bonilho</strong>, tenho 16 anos e sou a mente por trás da <strong>Meb Audiovisual</strong>. Estudo, crio, edito e respiro comunicação visual — e faço isso desde antes de saber que viraria profissão.
+        </p>
+        <p>
+          Comecei registrando momentos que pareciam simples e descobri que era ali que morava a magia: transformar o cotidiano em algo que as pessoas querem ver de novo. Hoje, levo essa mesma energia para projetos de marcas, eventos e conteúdos digitais.
+        </p>
+        <p>
+          Minha vivência na <strong>mídia da igreja</strong> e na <strong>imprensa do Grêmio</strong> me ensinou a trabalhar com prazos, pessoas e histórias reais. E é isso que eu entrego: <strong>olhar atento, edição cuidadosa e conteúdo com propósito.</strong>
+        </p>
+        <p class="about-signature">"Criada para criar."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos" style="background: var(--paper);">
+  <div class="container">
+    <span class="section-label">O que eu faço</span>
+    <h2 class="section-title">Serviços da <em>Meb</em></h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <h3>Videomaker</h3>
+        <p>Produção e edição de vídeos criativos, com narrativa pensada para prender a atenção.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <h3>Storymaker</h3>
+        <p>Stories estratégicos para Instagram e redes sociais, com identidade e intenção.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <h3>Social Media</h3>
+        <p>Planejamento e criação de conteúdo para perfis que querem crescer com consistência.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <h3>Marketing Digital</h3>
+        <p>Vídeos e peças que vendem: conteúdo estratégico para atrair e converter clientes.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">05</span>
+        <h3>Cobertura de Eventos</h3>
+        <p>Casamentos, eventos corporativos, sociais e formaturas — registro completo e emocionante.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">06</span>
+        <h3>Making Of</h3>
+        <p>Bastidores de produções, campanhas e eventos, mostrando o processo por trás do resultado.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">07</span>
+        <h3>Fotografia Mobile</h3>
+        <p>Fotos profissionais feitas com celular — agilidade e qualidade para redes e eventos.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">08</span>
+        <h3>Identidade Visual</h3>
+        <p>Criação de conteúdo, logos e ideias visuais para marcas, lojas e espaços empresariais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO -->
+<section id="portfolio">
+  <div class="container">
+    <span class="section-label">Trabalhos</span>
+    <h2 class="section-title">Portfólio em <em>construção</em></h2>
+    <p style="max-width:560px; color: var(--gray); font-weight:300; font-size:0.95rem;">
+      Este espaço está sendo preparado com muito cuidado. Em breve, os primeiros projetos da Meb Audiovisual estarão aqui — e você vai poder acompanhar tudo de pertinho.
+    </p>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <span class="icon">✦</span>
+        <h4>Em breve</h4>
+        <p>Cobertura de eventos</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="icon">✦</span>
+        <h4>Em breve</h4>
+        <p>Vídeos para marcas</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="icon">✦</span>
+        <h4>Em breve</h4>
+        <p>Social media & stories</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE MEB -->
+<section class="why-section">
+  <div class="container why-content">
+    <span class="section-label">A origem do nome</span>
+    <h2 class="section-title">Por que <em>Meb?</em></h2>
+    <div class="meb-letters">
+      <div class="meb-letter">
+        <span class="letter">M</span>
+        <span class="meaning">Maria</span>
+      </div>
+      <div class="meb-letter">
+        <span class="letter">E</span>
+        <span class="meaning">Eduarda</span>
+      </div>
+      <div class="meb-letter">
+        <span class="letter">B</span>
+        <span class="meaning">Bonilho</span>
+      </div>
+    </div>
+    <p>
+      Meb é a junção do meu nome e sobrenome — simples, direto, com a minha identidade. É o nome que escolhi para assinar cada projeto que sair das minhas mãos, com cuidado e propósito.
+    </p>
+    <p>
+      Aqui, cada vídeo, foto ou conteúdo carrega uma parte de quem eu sou: <strong>curiosidade, olhar criativo e vontade de fazer diferente.</strong>
+    </p>
+    <p class="highlight">Criada para criar.</p>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contact-section">
+  <div class="container">
+    <span class="section-label">Vamos conversar</span>
+    <h2 class="section-title">Tem um projeto em <em>mente?</em></h2>
+    <p style="max-width:520px; margin: 0 auto; color: var(--gray); font-weight:300; font-size:0.95rem;">
+      Se você tem uma marca, um evento ou uma ideia que precisa ganhar vida em imagens, me chama. Vamos construir algo juntos.
+    </p>
+    <div class="contact-grid">
+      <a href="https://wa.me/5582999141483" target="_blank" class="contact-card">
+        <span class="contact-icon">💬</span>
+        <h4>WhatsApp</h4>
+        <p>(82) 99914-1483</p>
+      </a>
+      <a href="mailto:mebaudiovisual@gmail.com" class="contact-card">
+        <span class="contact-icon">✉️</span>
+        <h4>E-mail</h4>
+        <p>mebaudiovisual@gmail.com</p>
+      </a>
+      <a href="https://instagram.com/meb.audiovisual" target="_blank" class="contact-card">
+        <span class="contact-icon">📷</span>
+        <h4>Instagram</h4>
+        <p>@meb.audiovisual</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">MEB AUDIOVISUAL</div>
+    <p>Eduarda Bonilho · Videomaker & Social Media</p>
+    <p class="footer-credit">Criada para criar.</p>
+  </div>
+</footer>
+
+</body>
+</html>
